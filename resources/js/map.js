@@ -13,14 +13,16 @@ import L from './leaflet'
 import 'leaflet.markercluster'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
-import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
+import '../css/map.css'
 
-// Fix Leaflet default marker icons with Vite
-import markerIcon from 'leaflet/dist/images/marker-icon.png'
-import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
-import markerShadow from 'leaflet/dist/images/marker-shadow.png'
-delete L.Icon.Default.prototype._getIconUrl
-L.Icon.Default.mergeOptions({ iconUrl: markerIcon, iconRetinaUrl: markerIcon2x, shadowUrl: markerShadow })
+const companyPin = L.divIcon({ className: 'map-pin', iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] })
+
+function clusterIcon(cluster) {
+    const count = cluster.getChildCount()
+    const size = count < 10 ? 34 : (count < 100 ? 42 : 50)
+
+    return L.divIcon({ html: String(count), className: 'map-cluster', iconSize: [size, size] })
+}
 
 // Init map centered on Spain
 const map = L.map('map').setView([40.4, -3.7], 6)
@@ -36,7 +38,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 // Pins are placed in the province a company is filed under, so hundreds share a
 // capital. Clusters show how many there are and split apart as you zoom in.
-const markers = L.markerClusterGroup({ chunkedLoading: true }).addTo(map)
+const markers = L.markerClusterGroup({ chunkedLoading: true, iconCreateFunction: clusterIcon }).addTo(map)
 
 const { searchClient } = instantMeiliSearch(
     window.__MEILISEARCH_HOST__,
@@ -137,7 +139,7 @@ search.addWidgets([
                 </div>
             `
 
-            pins.push(L.marker([hit._geo.lat, hit._geo.lng]).bindPopup(popup))
+            pins.push(L.marker([hit._geo.lat, hit._geo.lng], { icon: companyPin }).bindPopup(popup))
         })
 
         // One call for all of them: adding a thousand markers one by one

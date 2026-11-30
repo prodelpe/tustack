@@ -4,32 +4,32 @@
 @section('description', __('seo.map_description'))
 
 @section('content')
-<main class="mx-auto max-w-6xl px-4 py-8">
+<main class="shell">
     @if(!$meilisearchAvailable)
-        <div class="flex min-h-[60vh] flex-col items-center justify-center gap-6 text-center">
-            <div class="rounded-2xl border border-red-200 bg-red-50 p-15 dark:border-red-900/40 dark:bg-red-950/30">
-                <p class="text-lg font-semibold text-gray-800 dark:text-white">Map is temporarily unavailable</p>
-                <p class="mt-2 text-sm text-gray-500 dark:text-slate-400">We're working on it. Please try again in a few minutes.</p>
+        <div class="flex min-h-[60vh] items-center justify-center py-10">
+            <div class="notice">
+                <p class="notice__title">Map is temporarily unavailable</p>
+                <p class="notice__detail">We're working on it. Please try again in a few minutes.</p>
             </div>
         </div>
     @else
-        <div class="lg:flex lg:gap-8">
+        <div class="viewbar mt-6">
+            <x-view-switcher current="map" />
 
+            {{-- Outside the sidebar on purpose: inside it, the count would be
+                 hidden in the filter panel on small screens. --}}
+            <div class="viewbar__tools">
+                <span id="stats" class="viewbar__stats"></span>
+                <div id="clear-filters"></div>
+            </div>
+        </div>
+
+        <div class="results">
             <x-search-sidebar />
 
-            {{-- Mapa --}}
-            <div class="min-w-0 flex-1">
-                <x-view-switcher current="map" />
-
-                <div class="mb-4 flex flex-wrap items-center gap-3">
-                    {{-- Outside the sidebar on purpose: inside it, the count would
-                         be hidden in the filter panel on small screens. --}}
-                    <span id="stats" class="text-xs text-gray-400 dark:text-slate-500"></span>
-                    <div id="clear-filters"></div>
-                </div>
-                <div id="map" class="h-[60vh] min-h-[380px] w-full overflow-hidden rounded-2xl border border-gray-200 dark:border-slate-800 lg:h-[600px]"></div>
+            <div class="min-w-0">
+                <div id="map" class="frame h-[60vh] min-h-[380px] w-full lg:h-[calc(100vh-14rem)]"></div>
             </div>
-
         </div>
     @endif
 </main>

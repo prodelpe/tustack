@@ -7,7 +7,6 @@ import {
     refinementList,
     clearRefinements,
     hits,
-    stats,
     pagination,
     configure,
     sortBy,
@@ -74,7 +73,7 @@ const facetSelect = connectRefinementList(renderFacetSelect)
 const popularTechnologies = connectRefinementList(renderPopularTechnologies)
 
 function renderFacetSelect({ items, widgetParams }, isFirstRender) {
-    const { container, attribute, allLabel } = widgetParams
+    const { container, attribute, allLabel, sentenceLabel } = widgetParams
     const element = document.querySelector(container)
 
     if (!element) {
@@ -83,7 +82,6 @@ function renderFacetSelect({ items, widgetParams }, isFirstRender) {
 
     if (isFirstRender) {
         const select = document.createElement('select')
-        select.className = 'hero__select'
         select.setAttribute('aria-label', allLabel)
         select.addEventListener('change', event => selectOnly(attribute, event.target.value))
         element.appendChild(select)
@@ -103,6 +101,17 @@ function renderFacetSelect({ items, widgetParams }, isFirstRender) {
 
     select.innerHTML = options.join('')
     select.value = selected.length === 1 ? selected[0].value : (selected.length > 1 ? '__several__' : '')
+    element.querySelector('.query-field__value').textContent = sentenceValue(selected, sentenceLabel)
+}
+
+function sentenceValue(selected, sentenceLabel) {
+    if (selected.length === 0) {
+        return sentenceLabel
+    }
+
+    const [first, ...rest] = selected
+
+    return rest.length === 0 ? first.label : `${first.label} +${rest.length}`
 }
 
 function renderPopularTechnologies({ items }) {
@@ -119,12 +128,12 @@ function renderPopularTechnologies({ items }) {
     }
 
     const chips = items.map(item => {
-        const modifier = item.isRefined ? ' hero__chip--active' : ''
+        const modifier = item.isRefined ? ' popular__chip--active' : ''
 
-        return `<button type="button" class="hero__chip${modifier}" data-value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</button>`
+        return `<button type="button" class="popular__chip${modifier}" aria-pressed="${item.isRefined}" data-value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</button>`
     })
 
-    element.innerHTML = `<span class="hero__popular-label">${window.__I18N__.popularTechnologies}</span>${chips.join('')}`
+    element.innerHTML = `<span>${window.__I18N__.popularTechnologies}</span>${chips.join('')}`
 }
 
 document.querySelector('#hero-popular')?.addEventListener('click', event => {
@@ -161,18 +170,11 @@ search.addWidgets([
         showReset: true,
     }),
 
-    stats({
-        container: '#stats',
-        templates: {
-            text: ({ nbHits }) => window.__I18N__.companiesFound.replace(':count', nbHits),
-        },
-    }),
-
     refinementList({
         container: '#filter-technologies',
         attribute: 'technology_names',
         searchable: true,
-        searchablePlaceholder: 'Search…',
+        searchablePlaceholder: window.__I18N__.facetSearch,
         limit: 10,
         showMore: true,
         showMoreLimit: 100,
@@ -186,7 +188,7 @@ search.addWidgets([
         container: '#filter-provinces',
         attribute: 'province_name',
         searchable: true,
-        searchablePlaceholder: 'Search…',
+        searchablePlaceholder: window.__I18N__.facetSearch,
         limit: 10,
         showMore: true,
         showMoreLimit: 100,
@@ -200,6 +202,7 @@ search.addWidgets([
         container: '#hero-technology',
         attribute: 'technology_names',
         allLabel: window.__I18N__.anyTechnology,
+        sentenceLabel: window.__I18N__.queryAnyTechnology,
         limit: 100,
         sortBy: ['count:desc', 'name:asc'],
     }),
@@ -208,6 +211,7 @@ search.addWidgets([
         container: '#hero-province',
         attribute: 'province_name',
         allLabel: window.__I18N__.anyProvince,
+        sentenceLabel: window.__I18N__.queryAnyProvince,
         limit: 100,
         sortBy: ['name:asc'],
     }),
@@ -239,16 +243,24 @@ search.addWidgets([
 ])
 
 function companyCard(hit) {
+    const activeOffers = hit.active_offers_count ?? 0
+    const offersCaption = activeOffers === 1 ? window.__I18N__.offerCaption : window.__I18N__.offersCaption
+
     return `
         <a href="${companyUrl(hit.slug)}" class="hit-card">
-            <h2 class="hit-card__name">
-                ${escapeHtml(hit.name)}
-                ${hit.is_consultancy ? `<span class="hit-card__type-badge hit-card__type-badge--consultancy">${window.__I18N__.consultoria}</span>` : ''}
-                ${hit.is_recruitment ? `<span class="hit-card__type-badge hit-card__type-badge--recruitment">${window.__I18N__.recruitment}</span>` : ''}
-            </h2>
-            ${locationLabel(hit) ? `<p class="hit-card__location">${escapeHtml(locationLabel(hit))}</p>` : ''}
-            <p class="hit-card__activity">${activityLabel(hit)}</p>
-            <div class="hit-card__techs">${technologyBadges(hit.technology_names ?? [])}</div>
+            <div>
+                <h2 class="hit-card__name">
+                    <span class="hit-card__name-text">${escapeHtml(hit.name)}</span>
+                    ${hit.is_consultancy ? `<span class="hit-card__type-badge">${window.__I18N__.consultoria}</span>` : ''}
+                    ${hit.is_recruitment ? `<span class="hit-card__type-badge">${window.__I18N__.recruitment}</span>` : ''}
+                </h2>
+                ${locationLabel(hit) ? `<p class="hit-card__location">${escapeHtml(locationLabel(hit))}</p>` : ''}
+                <div class="hit-card__techs">${technologyBadges(hit.technology_names ?? [])}</div>
+            </div>
+            <p class="hit-card__offers${activeOffers === 0 ? ' hit-card__offers--none' : ''}">
+                <b>${activeOffers}</b>
+                <span>${offersCaption}</span>
+            </p>
         </a>
     `
 }
@@ -263,20 +275,6 @@ function locationLabel({ city, province_name: province }) {
     }
 
     return `${city}, ${province}`
-}
-
-function activityLabel(hit) {
-    const activeOffers = hit.active_offers_count ?? 0
-
-    if (activeOffers === 0) {
-        return window.__I18N__.noRecentOffers
-    }
-
-    if (activeOffers === 1) {
-        return window.__I18N__.offerLastYear
-    }
-
-    return window.__I18N__.offersLastYear.replace(':count', activeOffers)
 }
 
 function technologyBadges(technologyNames) {
@@ -349,30 +347,29 @@ function renderSalaryInsights(insights) {
         const min = formatSalary(range_min)
         const max = formatSalary(range_max)
         const range = [min, max].filter(Boolean).join('–')
-        return `<span class="inline-flex items-center gap-1.5 rounded-lg border border-green-200 bg-green-50 px-3 py-1.5 dark:border-green-800/40 dark:bg-green-950/30">
-            <span class="text-xs font-medium text-gray-700 dark:text-slate-300">${name}</span>
-            <span class="text-xs font-semibold text-green-700 dark:text-green-400">${range} €</span>
-            <span class="text-xs text-gray-400 dark:text-slate-500">${offers_count} offers</span>
+        const offersLabel = offers_count === 1 ? window.__I18N__.offer : window.__I18N__.offers
+
+        return `<span class="salary__item">
+            <span class="salary__name">${escapeHtml(name)}</span>
+            <span class="salary__range salary__reveal">${range} €</span>
+            <span class="salary__count salary__reveal">${offers_count} ${offersLabel}</span>
         </span>`
     }).join('')
 
-    container.innerHTML = `<div class="flex flex-wrap items-center gap-2">${items}</div>`
+    container.innerHTML = `<div class="salary">${items}</div>`
     container.classList.remove('hidden')
 }
 
-function renderSalarySkeleton(count) {
+function renderSalaryLoading(technologyNames) {
     const container = document.getElementById('salary-insights')
     if (!container) return
 
-    const skeletons = Array.from({ length: count }, () =>
-        `<span class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-100 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-800 animate-pulse">
-            <span class="h-3 w-16 rounded bg-gray-300 dark:bg-slate-600"></span>
-            <span class="h-3 w-14 rounded bg-gray-200 dark:bg-slate-700"></span>
-            <span class="h-3 w-12 rounded bg-gray-200 dark:bg-slate-700"></span>
-        </span>`
-    ).join('')
+    const items = technologyNames.map(name => `<span class="salary__item" aria-busy="true">
+        <span class="salary__name">${escapeHtml(name)}</span>
+        <span class="salary__spinner"></span>
+    </span>`).join('')
 
-    container.innerHTML = `<div class="flex flex-wrap items-center gap-2">${skeletons}</div>`
+    container.innerHTML = `<div class="salary">${items}</div>`
     container.classList.remove('hidden')
 }
 
@@ -386,7 +383,7 @@ function fetchSalaryInsights(techs) {
     if (key === lastSalaryTechs) return
     lastSalaryTechs = key
 
-    renderSalarySkeleton(techs.length)
+    renderSalaryLoading(techs)
 
     clearTimeout(salaryFetchTimer)
     salaryFetchTimer = setTimeout(() => {
@@ -433,6 +430,7 @@ search.on('render', () => {
     }))
 
     const nbHits = search.helper?.lastResults?.nbHits ?? 0
+    renderTotal(nbHits)
     const pagination = document.getElementById('pagination')
     if (pagination) pagination.style.display = nbHits === 0 ? 'none' : ''
 
@@ -446,6 +444,48 @@ search.on('render', () => {
         trendsLink.href = buildLinkUrl(window.__TENDENCIES_URL__, { techs })
     }
 })
+
+let shownTotal = null
+let totalAnimation = null
+
+function renderTotal(total) {
+    const counter = document.getElementById('total-count')
+    const caption = document.getElementById('total-caption')
+
+    if (!counter || total === shownTotal) {
+        return
+    }
+
+    caption.textContent = total === 1 ? window.__I18N__.totalCaptionOne : window.__I18N__.totalCaption
+    cancelAnimationFrame(totalAnimation)
+
+    const from = shownTotal
+    shownTotal = total
+
+    if (from === null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        counter.textContent = formatCount(total)
+
+        return
+    }
+
+    const startedAt = performance.now()
+
+    function tick(now) {
+        const progress = Math.min(1, (now - startedAt) / 450)
+        const eased = 1 - Math.pow(1 - progress, 4)
+        counter.textContent = formatCount(Math.round(from + (total - from) * eased))
+
+        if (progress < 1) {
+            totalAnimation = requestAnimationFrame(tick)
+        }
+    }
+
+    totalAnimation = requestAnimationFrame(tick)
+}
+
+function formatCount(value) {
+    return value.toLocaleString(document.documentElement.lang)
+}
 
 search.start()
 
