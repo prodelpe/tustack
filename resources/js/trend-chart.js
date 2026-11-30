@@ -1,11 +1,11 @@
-import { COLORS, buildDatasets, getChartOptions } from './utils/chart'
+import { seriesColor, buildDatasets, getChartOptions } from './utils/chart'
 
 export function trendChart(Chart) {
     return (chartData) => ({
         chart: null,
         techs: chartData.datasets.map((ds, i) => ({
             label: ds.label,
-            color: COLORS[i % COLORS.length],
+            color: seriesColor(i),
             active: true,
         })),
         toggle(label) {

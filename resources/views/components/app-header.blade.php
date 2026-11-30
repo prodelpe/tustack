@@ -4,8 +4,6 @@
         <div class="site-header__bar">
             <x-application-logo />
 
-            {{ $slot }}
-
             <nav class="site-nav">
                 <x-locale-switcher />
 

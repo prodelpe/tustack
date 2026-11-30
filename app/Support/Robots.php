@@ -22,7 +22,7 @@ class Robots
             return $lines;
         }
 
-        foreach (['/admin', '/dashboard', '/login', '/register', '/profile'] as $private) {
+        foreach (['/admin', '/dashboard', '/login', '/register'] as $private) {
             $lines[] = 'Disallow: ' . $private;
         }
 

@@ -48,10 +48,11 @@ Un portal de empleo lista anuncios. TuStack lista empresas. El stack que se mues
 - Stack de frontend: Blade, Tailwind CSS 4, Alpine.js, Vite, con InstantSearch.js (Meilisearch), Leaflet, Chart.js y Tom Select.
 - Terminología: empresa, oferta, tecnología, stack, provincia, búsqueda guardada, alerta.
 
+- Tema claro y oscuro: sigue la preferencia del sistema y se puede forzar desde el pie.
+- Las fuentes se sirven desde el propio dominio, sin CDN.
+
 Expresamente sin decidir:
 
-- Solo tema claro o mantener un modo oscuro.
-- Fuentes autoalojadas o desde un CDN.
 - Si el logo y los iconos actuales se mantienen o se redibujan.
 
 ## Brand Commitments

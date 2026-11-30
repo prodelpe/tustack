@@ -15,10 +15,7 @@
 </head>
 <body class="h-full antialiased">
 
-    <div x-data="{ searchOpen: false }">
-        <x-app-header>@yield('header-slot')</x-app-header>
-        @yield('search-bar')
-    </div>
+    <x-app-header />
 
     @yield('content')
 

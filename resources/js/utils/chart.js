@@ -1,4 +1,14 @@
-export const COLORS = ['#6366f1', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#3b82f6', '#14b8a6']
+const SECONDARY_SERIES_COLORS = ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#14b8a6']
+
+function themeColor(token) {
+    return getComputedStyle(document.documentElement).getPropertyValue(token).trim()
+}
+
+export function seriesColor(index) {
+    const colors = [themeColor('--color-signal'), ...SECONDARY_SERIES_COLORS]
+
+    return colors[index % colors.length]
+}
 
 export function formatMonth(label) {
     const [year, month] = label.split('-')
@@ -6,10 +16,9 @@ export function formatMonth(label) {
 }
 
 function getThemeColors() {
-    const isDark = document.documentElement.classList.contains('dark')
     return {
-        gridColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
-        textColor: isDark ? '#94a3b8' : '#9ca3af',
+        gridColor: themeColor('--color-rule'),
+        textColor: themeColor('--color-muted'),
     }
 }
 
@@ -17,7 +26,7 @@ export function buildDatasets(rawDatasets) {
     return rawDatasets.map((ds, i) => ({
         label: ds.label,
         data: ds.data,
-        borderColor: COLORS[i % COLORS.length],
+        borderColor: seriesColor(i),
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
