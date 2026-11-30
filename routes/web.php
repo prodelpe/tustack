@@ -12,7 +12,6 @@ use App\Support\SeoRoutePatterns;
 use App\Http\Controllers\HumansController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LegalController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SavedCompanyController;

@@ -1154,15 +1154,6 @@
 
     /* ── Forms, account and plain pages ──────────────────── */
 
-    .btn--danger {
-        border-color: var(--color-alert);
-        background: var(--color-alert);
-        color: var(--color-paper);
-    }
-    .btn--danger:hover {
-        border-color: var(--color-ink);
-        background: var(--color-ink);
-    }
     .btn:disabled {
         opacity: 0.4;
         pointer-events: none;
