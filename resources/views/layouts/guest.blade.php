@@ -6,6 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>TuStack</title>
+        @include('partials.theme')
 
         <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="icon" href="/favicon.ico" sizes="32x32">

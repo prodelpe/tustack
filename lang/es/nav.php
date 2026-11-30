@@ -5,6 +5,7 @@ return [
     'logout'       => 'Cerrar sesión',
     'register'     => 'Registrarse',
     'dashboard'    => 'Mi panel',
+    'theme'        => 'Tema',
     'theme_system' => 'Sistema',
     'theme_light'  => 'Claro',
     'theme_dark'   => 'Oscuro',

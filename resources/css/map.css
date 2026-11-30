@@ -5,6 +5,9 @@
 .leaflet-tile-pane {
     filter: grayscale(1) contrast(1.08) brightness(1.04);
 }
+.dark .leaflet-tile-pane {
+    filter: grayscale(1) invert(1) contrast(0.82) brightness(0.9);
+}
 .leaflet-container .leaflet-control-attribution {
     background: var(--color-paper);
     padding: 0.1rem 0.4rem;
@@ -68,6 +71,7 @@
 .leaflet-container .leaflet-popup-content-wrapper {
     border: 2px solid var(--color-ink);
     border-radius: 4px;
+    background: var(--color-paper);
     box-shadow: none;
     color: var(--color-ink);
 }
@@ -84,6 +88,7 @@
 }
 .leaflet-container .leaflet-popup-tip {
     border: 2px solid var(--color-ink);
+    background: var(--color-paper);
     box-shadow: none;
 }
 .leaflet-container a.leaflet-popup-close-button {

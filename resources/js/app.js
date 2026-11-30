@@ -48,4 +48,23 @@ Alpine.data('navMenu', () => ({
     },
 }));
 
+Alpine.data('themeToggle', () => ({
+    theme: localStorage.getItem('theme') ?? 'system',
+    init() {
+        this.$watch('theme', () => this.apply())
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (this.theme === 'system') this.apply()
+        })
+    },
+    setTheme(theme) {
+        this.theme = theme
+        localStorage.setItem('theme', theme)
+    },
+    apply() {
+        const isDark = this.theme === 'dark' ||
+            (this.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', isDark)
+    },
+}));
+
 Alpine.start();

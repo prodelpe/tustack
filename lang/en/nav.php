@@ -5,6 +5,7 @@ return [
     'logout'       => 'Log out',
     'register'     => 'Register',
     'dashboard'    => 'Dashboard',
+    'theme'        => 'Theme',
     'theme_system' => 'System',
     'theme_light'  => 'Light',
     'theme_dark'   => 'Dark',

@@ -21,7 +21,7 @@
         x-cloak
         x-transition.opacity
         @click="close()"
-        class="fixed inset-0 z-30 bg-ink/50 lg:hidden"
+        class="fixed inset-0 z-30 bg-black/60 lg:hidden"
         aria-hidden="true"
     ></div>
 
