@@ -81,7 +81,7 @@
         border: 2px solid var(--color-ink);
         border-radius: 4px;
         background: var(--color-paper);
-        padding: 0.45rem 0.9rem;
+        padding: 0.55rem 0.9rem 0.35rem;
         font-size: 0.9375rem;
         font-weight: 600;
         line-height: 1.2;
@@ -103,7 +103,7 @@
     }
     .btn--block {
         width: 100%;
-        padding-block: 0.7rem;
+        padding-block: 0.8rem 0.6rem;
     }
     .link {
         color: var(--color-signal);
@@ -369,7 +369,7 @@
     }
     .popular__chip {
         border-radius: 3px;
-        padding: 0.15rem 0.4rem;
+        padding: 0.22rem 0.4rem 0.08rem;
         font-weight: 600;
         color: var(--color-signal);
     }
@@ -547,7 +547,7 @@
         gap: 0.4rem;
         border: 1px solid var(--color-ink);
         border-radius: 3px;
-        padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+        padding: 0.28rem 0.6rem 0.12rem 0.45rem;
         font-size: 0.875rem;
         font-weight: 600;
         transition: background-color 150ms, color 150ms;
@@ -618,7 +618,7 @@
     .hit-card__type-badge {
         border: 1px solid var(--color-muted);
         border-radius: 3px;
-        padding: 0.1rem 0.45rem;
+        padding: 0.16rem 0.45rem 0.04rem;
         font-size: 0.8125rem;
         font-weight: 600;
         letter-spacing: 0;
@@ -641,7 +641,7 @@
         border: 1px solid var(--color-ink);
         border-radius: 3px;
         background: var(--color-paper);
-        padding: 0.15rem 0.6rem;
+        padding: 0.22rem 0.6rem 0.08rem;
     }
     .hit-card__tech--match {
         border-color: var(--color-signal);
@@ -709,7 +709,7 @@
         gap: 0.6rem;
         border-radius: 3px;
         background: var(--color-tint);
-        padding: 0.4rem 0.7rem;
+        padding: 0.47rem 0.7rem 0.33rem;
         font-size: 0.875rem;
     }
     .salary__name {
@@ -761,7 +761,7 @@
         justify-content: center;
         border: 2px solid var(--color-ink);
         border-radius: 4px;
-        padding-inline: 0.5rem;
+        padding: 0.15rem 0.5rem 0;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         transition: background-color 150ms, color 150ms;
@@ -804,7 +804,7 @@
     .browse__link {
         border: 1px solid var(--color-ink);
         border-radius: 3px;
-        padding: 0.3rem 0.7rem;
+        padding: 0.38rem 0.7rem 0.22rem;
         font-size: 0.9375rem;
         font-weight: 600;
         transition: background-color 150ms, border-color 150ms, color 150ms;
@@ -850,7 +850,7 @@
     .type-badge {
         border: 1px solid var(--color-muted);
         border-radius: 3px;
-        padding: 0.1rem 0.45rem;
+        padding: 0.16rem 0.45rem 0.04rem;
         font-size: 0.8125rem;
         font-weight: 600;
         letter-spacing: 0;
@@ -1018,7 +1018,7 @@
         gap: 0.25rem 0.9rem;
         border-radius: 3px;
         background: var(--color-tint);
-        padding: 0.6rem 0.9rem;
+        padding: 0.68rem 0.9rem 0.52rem;
         font-size: 0.9375rem;
         color: var(--color-muted);
     }
@@ -1142,7 +1142,7 @@
         border: 2px solid var(--color-ink);
         border-radius: 4px;
         background: var(--color-paper);
-        padding: 0.55rem 0.75rem;
+        padding: 0.62rem 0.75rem 0.48rem;
         font-size: 1rem;
         color: var(--color-ink);
     }
@@ -1388,7 +1388,7 @@
     .map-popup__tech {
         border: 1px solid var(--color-ink);
         border-radius: 3px;
-        padding: 0.05rem 0.4rem;
+        padding: 0.1rem 0.4rem 0;
         font-size: 0.75rem;
         font-weight: 600;
         color: var(--color-ink);
