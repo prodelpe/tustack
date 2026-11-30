@@ -13,7 +13,7 @@
             </div>
         </div>
     @else
-        <div class="viewbar mt-6">
+        <div class="viewbar mt-2 border-t-0">
             <x-view-switcher current="map" />
 
             {{-- Outside the sidebar on purpose: inside it, the count would be
