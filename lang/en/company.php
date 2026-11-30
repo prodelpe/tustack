@@ -19,4 +19,10 @@ return [
     'more_technologies'   => ':count more technologies',
     'no_stack'            => 'We have not detected any technology in its offers yet.',
     'remove_bookmark'   => 'Remove from My companies',
+
+    'salary_average'      => 'average salary',
+    'salary_range'        => ':min to :max € range',
+    'salary_offers'       => ':count offers with salary',
+    'salary_offer'        => '1 offer with salary',
+    'apply_on'            => 'See the offer on :source',
 ];

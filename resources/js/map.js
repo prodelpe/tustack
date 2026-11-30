@@ -91,7 +91,7 @@ search.addWidgets([
     stats({
         container: '#stats',
         templates: {
-            text: ({ nbHits }) => `${nbHits} companies on map`,
+            text: ({ nbHits }) => window.__I18N__.companiesOnMap.replace(':count', nbHits),
         },
     }),
 
@@ -99,9 +99,12 @@ search.addWidgets([
         container: '#filter-technologies',
         attribute: 'technology_names',
         searchable: true,
-        searchablePlaceholder: 'Search…',
+        searchablePlaceholder: window.__I18N__.facetSearch,
         limit: 10,
         showMore: true,
+        templates: {
+            showMoreText: ({ isShowingMore }) => isShowingMore ? window.__I18N__.showLess : window.__I18N__.showMore,
+        },
         sortBy: ['count:desc', 'name:asc'],
     }),
 
@@ -109,15 +112,18 @@ search.addWidgets([
         container: '#filter-provinces',
         attribute: 'province_name',
         searchable: true,
-        searchablePlaceholder: 'Search…',
+        searchablePlaceholder: window.__I18N__.facetSearch,
         limit: 10,
         showMore: true,
+        templates: {
+            showMoreText: ({ isShowingMore }) => isShowingMore ? window.__I18N__.showLess : window.__I18N__.showMore,
+        },
         sortBy: ['count:desc', 'name:asc'],
     }),
 
     clearRefinements({
         container: '#clear-filters',
-        templates: { resetLabel: 'Clear filters' },
+        templates: { resetLabel: window.__I18N__.clearFilters },
     }),
 
     connectHits(({ hits }) => {

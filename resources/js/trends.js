@@ -52,15 +52,18 @@ search.addWidgets([
         container: '#filter-technologies',
         attribute: 'technology_names',
         searchable: true,
-        searchablePlaceholder: 'Search…',
+        searchablePlaceholder: window.__I18N__.facetSearch,
         limit: 10,
         showMore: true,
+        templates: {
+            showMoreText: ({ isShowingMore }) => isShowingMore ? window.__I18N__.showLess : window.__I18N__.showMore,
+        },
         sortBy: ['count:desc', 'name:asc'],
     }),
 
     clearRefinements({
         container: '#clear-filters',
-        templates: { resetLabel: 'Clear filters' },
+        templates: { resetLabel: window.__I18N__.clearFilters },
     }),
 ])
 

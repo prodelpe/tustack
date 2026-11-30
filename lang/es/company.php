@@ -19,4 +19,10 @@ return [
     'more_technologies'   => ':count tecnologías más',
     'no_stack'            => 'Todavía no hemos detectado ninguna tecnología en sus ofertas.',
     'remove_bookmark'   => 'Eliminar de guardadas',
+
+    'salary_average'      => 'salario medio',
+    'salary_range'        => 'rango de :min a :max €',
+    'salary_offers'       => ':count ofertas con salario',
+    'salary_offer'        => '1 oferta con salario',
+    'apply_on'            => 'Ver la oferta en :source',
 ];

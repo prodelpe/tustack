@@ -8,8 +8,8 @@
     @if(!$meilisearchAvailable)
         <div class="flex min-h-[60vh] items-center justify-center py-10">
             <div class="notice">
-                <p class="notice__title">Map is temporarily unavailable</p>
-                <p class="notice__detail">We're working on it. Please try again in a few minutes.</p>
+                <p class="notice__title">{{ __('home.search_unavailable') }}</p>
+                <p class="notice__detail">{{ __('home.search_unavailable_detail') }}</p>
             </div>
         </div>
     @else
@@ -41,6 +41,13 @@
     window.__HOME_URL__         = @json(route('home'));
     window.__TENDENCIES_URL__   = @json(route('tendencies'));
     window.__COMPANY_URL__      = @json(route('companies.show', ['company' => '__SLUG__']));
+    window.__I18N__ = {
+        facetSearch:    @json(__('sidebar.search_placeholder')),
+        showMore:       @json(__('sidebar.show_more')),
+        showLess:       @json(__('sidebar.show_less')),
+        clearFilters:   @json(__('sidebar.clear_filters')),
+        companiesOnMap: @json(__('sidebar.companies_on_map')),
+    };
 </script>
 @vite('resources/js/map.js')
 @endpush

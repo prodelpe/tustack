@@ -14,6 +14,6 @@
 
     <form method="POST" action="{{ $active ? $disableRoute : $enableRoute }}" @if(! $active && $openBlank) target="_blank" @endif>
         @csrf
-        <button type="submit" class="btn">{{ $active ? 'Disable' : 'Enable' }}</button>
+        <button type="submit" class="btn">{{ $active ? __('dashboard.disable') : __('dashboard.enable') }}</button>
     </form>
 </div>

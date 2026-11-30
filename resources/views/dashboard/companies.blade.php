@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<x-dashboard-main title="My companies">
+<x-dashboard-main :title="__('dashboard.my_companies')">
     <div class="border-t-2 border-ink">
     @forelse($companies as $company)
         <div class="border-b border-rule">
@@ -23,8 +23,8 @@
         </div>
     @empty
         <div class="empty mt-6">
-            <p>You have no saved companies yet.</p>
-            <a href="{{ route('home') }}" class="btn btn--primary mt-4">Explore companies</a>
+            <p>{{ __('dashboard.no_companies') }}</p>
+            <a href="{{ route('home') }}" class="btn btn--primary mt-4">{{ __('dashboard.explore_companies') }}</a>
         </div>
     @endforelse
     </div>

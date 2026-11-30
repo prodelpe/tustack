@@ -35,6 +35,6 @@ class SavedSearch extends Model
             $parts[] = '"' . $this->filters['query'] . '"';
         }
 
-        return implode(' · ', $parts) ?: 'All companies';
+        return implode(' · ', $parts) ?: __('dashboard.all_companies');
     }
 }

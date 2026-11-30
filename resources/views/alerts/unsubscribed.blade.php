@@ -3,9 +3,9 @@
 @section('content')
 <main class="shell">
     <div class="plain-page">
-        <h1 class="page-title">You've been unsubscribed</h1>
-        <p class="page-subtitle">You won't receive any more search alerts. You can re-enable them from your profile at any time.</p>
-        <a href="{{ route('home') }}" class="btn btn--primary mt-6">Back to search</a>
+        <h1 class="page-title">{{ __('dashboard.unsubscribed_title') }}</h1>
+        <p class="page-subtitle">{{ __('dashboard.unsubscribed_detail') }}</p>
+        <a href="{{ route('home') }}" class="btn btn--primary mt-6">{{ __('dashboard.back_to_search') }}</a>
     </div>
 </main>
 @endsection

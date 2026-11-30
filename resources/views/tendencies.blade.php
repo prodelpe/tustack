@@ -48,6 +48,12 @@
     window.__TENDENCY_DATA_URL__   = @json(route('tendency-data'));
     window.__HOME_URL__            = @json(route('home'));
     window.__MAP_URL__             = @json(route('map'));
+    window.__I18N__ = {
+        facetSearch:  @json(__('sidebar.search_placeholder')),
+        showMore:     @json(__('sidebar.show_more')),
+        showLess:     @json(__('sidebar.show_less')),
+        clearFilters: @json(__('sidebar.clear_filters')),
+    };
 </script>
 @vite('resources/js/trends.js')
 @endpush

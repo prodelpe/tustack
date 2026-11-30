@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'my_alerts' => 'My alerts',
+    'my_companies' => 'My companies',
+    'channel_email' => 'Email',
+    'channel_telegram' => 'Telegram',
+    'enabled' => 'Enabled',
+    'disabled' => 'Disabled',
+    'connected' => 'Connected',
+    'not_connected' => 'Not connected',
+    'enable' => 'Enable',
+    'disable' => 'Disable',
+    'last_notified' => 'Last notified :time',
+    'never_notified' => 'No notifications sent yet',
+    'view_results' => 'View results',
+    'remove' => 'Remove',
+    'no_alerts' => 'You have no alerts yet.',
+    'no_companies' => 'You have no saved companies yet.',
+    'explore_companies' => 'Explore companies',
+    'all_companies' => 'All companies',
+    'unsubscribed_title' => 'You have been unsubscribed',
+    'unsubscribed_detail' => 'You will not receive any more search alerts. You can turn them back on from your dashboard at any time.',
+    'back_to_search' => 'Back to the search',
+];

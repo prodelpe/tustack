@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'my_alerts' => 'Mis alertas',
+    'my_companies' => 'Mis empresas',
+    'channel_email' => 'Correo',
+    'channel_telegram' => 'Telegram',
+    'enabled' => 'Activado',
+    'disabled' => 'Desactivado',
+    'connected' => 'Conectado',
+    'not_connected' => 'Sin conectar',
+    'enable' => 'Activar',
+    'disable' => 'Desactivar',
+    'last_notified' => 'Último aviso :time',
+    'never_notified' => 'Todavía no se ha enviado ningún aviso',
+    'view_results' => 'Ver resultados',
+    'remove' => 'Eliminar',
+    'no_alerts' => 'Todavía no tienes alertas.',
+    'no_companies' => 'Todavía no has guardado ninguna empresa.',
+    'explore_companies' => 'Explorar empresas',
+    'all_companies' => 'Todas las empresas',
+    'unsubscribed_title' => 'Te has dado de baja',
+    'unsubscribed_detail' => 'No recibirás más alertas de búsqueda. Puedes volver a activarlas desde tu panel cuando quieras.',
+    'back_to_search' => 'Volver al buscador',
+];

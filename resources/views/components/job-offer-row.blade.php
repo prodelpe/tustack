@@ -25,7 +25,7 @@
         @endif
     </div>
     @if($isRecent)
-        <x-outline-button :href="$offer->url" target="_blank" rel="noopener noreferrer" title="Apply on {{ ucfirst($offer->source->value) }}" aria-label="Apply on {{ ucfirst($offer->source->value) }}" class="shrink-0 p-2">
+        <x-outline-button :href="$offer->url" target="_blank" rel="noopener noreferrer" :title="__('company.apply_on', ['source' => ucfirst($offer->source->value)])" :aria-label="__('company.apply_on', ['source' => ucfirst($offer->source->value)])" class="shrink-0 p-2">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path stroke-linecap="square" d="M10 6H5v13h13v-5M14 4h6v6M20 4l-9 9"/>
             </svg>

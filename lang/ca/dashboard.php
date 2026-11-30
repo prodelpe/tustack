@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'my_alerts' => 'Les meves alertes',
+    'my_companies' => 'Les meves empreses',
+    'channel_email' => 'Correu',
+    'channel_telegram' => 'Telegram',
+    'enabled' => 'Activat',
+    'disabled' => 'Desactivat',
+    'connected' => 'Connectat',
+    'not_connected' => 'Sense connectar',
+    'enable' => 'Activa',
+    'disable' => 'Desactiva',
+    'last_notified' => 'Últim avís :time',
+    'never_notified' => 'Encara no s\'ha enviat cap avís',
+    'view_results' => 'Veure resultats',
+    'remove' => 'Elimina',
+    'no_alerts' => 'Encara no tens alertes.',
+    'no_companies' => 'Encara no has desat cap empresa.',
+    'explore_companies' => 'Explora empreses',
+    'all_companies' => 'Totes les empreses',
+    'unsubscribed_title' => 'T\'has donat de baixa',
+    'unsubscribed_detail' => 'No rebràs més alertes de cerca. Les pots tornar a activar des del teu panell quan vulguis.',
+    'back_to_search' => 'Torna al cercador',
+];
