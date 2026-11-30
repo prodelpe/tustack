@@ -1,5 +1,10 @@
 # Roadmap
 
+## Bugs
+
+- The "View all results" button of the alert email opens the search without filters: `SearchAlertMail::buildSearchUrl()` sends `technologies` and `provinces`, and the search reads `tech[]`, `prov[]` and `q`. Build it with `SearchUrl::withFilters()`, as the dashboard link should too.
+- The map popup in `resources/js/map.js` puts the company name, city, province and technologies into the HTML unescaped. Escape them with the `escapeHtml` that `search.js` already has.
+
 ## Refactors
 
 - Add CI with GitHub Actions: run Pint and the test suite on every push, and show the badge in the README.
