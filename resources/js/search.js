@@ -484,7 +484,7 @@ function renderTotal(total) {
 }
 
 function formatCount(value) {
-    return value.toLocaleString(document.documentElement.lang)
+    return value.toLocaleString(document.documentElement.lang, { useGrouping: 'always' })
 }
 
 search.start()

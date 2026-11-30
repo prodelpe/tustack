@@ -25,7 +25,7 @@
         </h1>
 
         <p class="query__total">
-            <b id="total-count">{{ number_format($companiesCount, 0, ',', '.') }}</b>
+            <b id="total-count">{{ number_format($companiesCount, 0, '', app()->getLocale() === 'en' ? ',' : '.') }}</b>
             <span id="total-caption">{{ __('home.total_caption') }}</span>
         </p>
     </section>
