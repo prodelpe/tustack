@@ -17,6 +17,7 @@
     @else
         <div class="viewbar mt-2 border-t-0">
             <x-view-switcher current="trends" />
+            <x-filters-trigger />
 
             <div class="viewbar__tools">
                 <div id="clear-filters"></div>

@@ -15,6 +15,11 @@ import { connectRefinementList } from 'instantsearch.js/es/connectors'
 
 const INDEX_NAME = 'devstack_companies'
 const DEFAULT_SORT = `${INDEX_NAME}:last_offer_at:desc`
+const SORT_OPTIONS = [
+    { label: window.__I18N__.sortRecentActivity, value: DEFAULT_SORT },
+    { label: window.__I18N__.sortMostOffers,     value: `${INDEX_NAME}:active_offers_count:desc` },
+    { label: window.__I18N__.sortNameAZ,         value: `${INDEX_NAME}:name:asc` },
+]
 const VISIBLE_TECHNOLOGIES = 5
 const POPULAR_TECHNOLOGIES = 6
 
@@ -155,14 +160,8 @@ search.addWidgets([
         hitsPerPage: 12,
     }),
 
-    sortBy({
-        container: '#sort-by',
-        items: [
-            { label: window.__I18N__.sortRecentActivity, value: DEFAULT_SORT },
-            { label: window.__I18N__.sortMostOffers,     value: `${INDEX_NAME}:active_offers_count:desc` },
-            { label: window.__I18N__.sortNameAZ,         value: `${INDEX_NAME}:name:asc` },
-        ],
-    }),
+    sortBy({ container: '#sort-by', items: SORT_OPTIONS }),
+    sortBy({ container: '#sort-by-panel', items: SORT_OPTIONS }),
 
     searchBox({
         container: '#searchbox',

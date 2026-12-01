@@ -32,6 +32,7 @@
 
     <div class="viewbar">
         <x-view-switcher current="list" />
+        <x-filters-trigger />
 
         <div id="hero-popular" class="viewbar__popular"></div>
 
@@ -64,7 +65,7 @@
                 <span x-show="hasFilters && isAlreadySaved" x-cloak class="font-semibold">{{ __('home.search_saved') }}</span>
             </div>
             @endauth
-            <div id="sort-by"></div>
+            <div id="sort-by" class="hidden lg:block"></div>
         </div>
     </div>
 
@@ -72,6 +73,11 @@
         <x-search-sidebar>
             <div class="filters__group">
                 <div id="searchbox"></div>
+            </div>
+
+            <div class="filters__group lg:hidden">
+                <p class="filters__title">{{ __('sidebar.sort_by') }}</p>
+                <div id="sort-by-panel"></div>
             </div>
         </x-search-sidebar>
 

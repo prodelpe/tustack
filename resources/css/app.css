@@ -381,6 +381,44 @@
         border-bottom-color: var(--color-signal);
         color: var(--color-ink);
     }
+    .viewbar__filters {
+        display: none;
+    }
+    @media (max-width: 63.999rem) {
+        .viewbar {
+            gap: 0.6rem 0.75rem;
+            padding-block: 0.75rem;
+        }
+        .views {
+            flex: 1;
+            gap: 0;
+            border: 2px solid var(--color-ink);
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+        .views__item {
+            flex: 1;
+            margin-bottom: 0;
+            border-bottom: 0;
+            padding: 0.55rem 0.5rem 0.35rem;
+            text-align: center;
+            line-height: 1.2;
+            color: var(--color-ink);
+        }
+        .views__item + .views__item {
+            border-left: 2px solid var(--color-ink);
+        }
+        .views__item[aria-current] {
+            background: var(--color-ink);
+            color: var(--color-paper);
+        }
+        .viewbar__filters {
+            display: inline-flex;
+        }
+        .viewbar__tools {
+            padding-block: 0;
+        }
+    }
     .viewbar__popular {
         display: none;
         flex-wrap: wrap;
@@ -423,10 +461,11 @@
     /* ── Results layout and filters ──────────────────────── */
 
     .results {
-        padding-block: 1.75rem 4rem;
+        padding-block: 0.75rem 4rem;
     }
     @media (min-width: 64rem) {
         .results {
+            padding-top: 1.75rem;
             display: grid;
             grid-template-columns: 15.5rem minmax(0, 1fr);
             gap: 2.5rem;

@@ -15,6 +15,7 @@
     @else
         <div class="viewbar mt-2 border-t-0">
             <x-view-switcher current="map" />
+            <x-filters-trigger />
 
             {{-- Outside the sidebar on purpose: inside it, the count would be
                  hidden in the filter panel on small screens. --}}
