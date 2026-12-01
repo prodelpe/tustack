@@ -47,7 +47,13 @@
     cd {{ $app }}
     {{-- public/build is not in git, so every deploy compiles it. --}}
     npm ci --no-audit --no-fund
-    npm run build
+    {{-- Built aside and swapped in: Vite empties its output folder first, and the
+         site answered 500 for as long as the manifest was missing. --}}
+    rm -rf public/build-next public/build-previous
+    npm run build -- --outDir public/build-next
+    if [ -d public/build ]; then mv public/build public/build-previous; fi
+    mv public/build-next public/build
+    rm -rf public/build-previous
 @endtask
 
 @task('migrate', ['on' => 'production'])
